@@ -1,0 +1,7 @@
+[project]
+name = "pycaw_audio_device_switcher"
+version = "0.1.0"
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [ { name = "You" } ]
+platforms = ["windows"]
