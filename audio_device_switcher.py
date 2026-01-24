@@ -23,7 +23,8 @@ class AudioDeviceSwitcher:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", UserWarning)
             return AudioUtilities.GetAllDevices(
-                data_flow=EDataFlow.eRender.value, device_state=DEVICE_STATE.ACTIVE.value
+                data_flow=EDataFlow.eRender.value,
+                device_state=DEVICE_STATE.ACTIVE.value,
             )
 
     def __get_default_device(self) -> AudioDevice | None:

@@ -1,8 +1,12 @@
-from argparse import ArgumentParser
+from __future__ import annotations
 
 from argparse import ArgumentParser, Namespace
 
-from .audio_device_switcher import AudioDeviceSwitcher
+try:
+    from .audio_device_switcher import AudioDeviceSwitcher
+# Allows running this file directly as a script.
+except ImportError:
+    from audio_device_switcher import AudioDeviceSwitcher
 
 
 def register_args(parser: ArgumentParser) -> None:
