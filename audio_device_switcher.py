@@ -3,8 +3,11 @@ from __future__ import annotations
 import sys
 import warnings
 
-from pycaw.constants import DEVICE_STATE, EDataFlow
-from pycaw.utils import AudioDevice, AudioUtilities
+from pycaw import constants as pycaw_constants
+from pycaw import utils as pycaw_utils
+
+AudioDevice = pycaw_utils.AudioDevice
+AudioUtilities = pycaw_utils.AudioUtilities
 
 
 class AudioDeviceSwitcher:
@@ -24,8 +27,8 @@ class AudioDeviceSwitcher:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", UserWarning)
             return AudioUtilities.GetAllDevices(
-                data_flow=EDataFlow.eRender.value,
-                device_state=DEVICE_STATE.ACTIVE.value,
+                data_flow=pycaw_constants.EDataFlow.eRender.value,
+                device_state=pycaw_constants.DEVICE_STATE.ACTIVE.value,
             )
 
     def __get_default_device(self) -> AudioDevice | None:
